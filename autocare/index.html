@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AutoCare: vehicle maintenance and repair services for individuals and companies.">
+  <title>AutoCare - Vehicle maintenance and repair</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+
+  <!-- Heading font (Poppins). If it cannot load, Arial is used instead. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&amp;display=swap">
+
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <!-- ========== Header and navigation ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="#home">
+        <img src="images/logo.png" alt="" width="44" height="44">
+        <span>AutoCare</span>
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="Main navigation" data-i18n-aria="navLabel">
+        <ul>
+          <li><a href="#home" onclick="closeMenu()" data-i18n="navHome">Home</a></li>
+          <li><a href="#services" onclick="closeMenu()" data-i18n="navServices">Services</a></li>
+          <li><a href="#booking" onclick="closeMenu()" data-i18n="navBooking">Booking</a></li>
+          <li><a href="#about" onclick="closeMenu()" data-i18n="navAbout">About Us</a></li>
+          <li><a href="#contact" onclick="closeMenu()" data-i18n="navContact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <button id="langBtn" class="lang-btn" type="button" onclick="toggleLanguage()"
+              lang="ar" aria-label="Switch the website language to Arabic" data-i18n-aria="langLabel">العربية</button>
+
+      <button id="menuBtn" class="menu-btn" type="button" onclick="toggleMenu()"
+              aria-expanded="false" aria-controls="mainNav"
+              aria-label="Open or close the menu" data-i18n-aria="menuLabel">
+        <img src="assets/icons/menu.svg" alt="" width="24" height="24">
+      </button>
+
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ========== Hero ========== -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <h1 data-i18n="heroTitle">Vehicle maintenance and repair, booked in minutes</h1>
+        <p data-i18n="heroText">AutoCare helps drivers and companies compare services and prices, then request an appointment online.</p>
+        <a class="btn" href="#booking" data-i18n="heroBtn">Book a service</a>
+      </div>
+    </section>
+
+    <!-- ========== Services ========== -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 data-i18n="servicesTitle">Our services</h2>
+        <p class="section-intro" data-i18n="servicesIntro">Compare each service and its price, then choose "Book this service" to start your request.</p>
+
+        <!-- Maintenance -->
+        <div class="category">
+          <div class="category-banner">
+            <img src="images/car-service.jpg" alt="A car raised on a lift for routine maintenance"
+                 data-i18n-alt="imgMaintAlt" width="800" height="450">
+            <h3 data-i18n="catMaint">Routine maintenance</h3>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">🛢️</span>
+              <h4 data-i18n="s1Name">Oil and filter change</h4>
+              <p data-i18n="s1Desc">Engine oil and oil filter replaced to keep your engine running smoothly.</p>
+              <p class="price" data-i18n="s1Price">20 JD</p>
+              <a class="btn btn-small" href="#booking" onclick="chooseService('oil')" data-i18n="bookThis">Book this service</a>
+            </article>
+
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">🛞</span>
+              <h4 data-i18n="s2Name">Tire rotation and balancing</h4>
+              <p data-i18n="s2Desc">Tires rotated and balanced for even wear and a smoother drive.</p>
+              <p class="price" data-i18n="s2Price">15 JD</p>
+              <a class="btn btn-small" href="#booking" onclick="chooseService('tires')" data-i18n="bookThis">Book this service</a>
+            </article>
+
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">📋</span>
+              <h4 data-i18n="s3Name">Full vehicle inspection</h4>
+              <p data-i18n="s3Desc">A complete check of brakes, fluids, lights, tires and battery, with a written summary.</p>
+              <p class="price" data-i18n="s3Price">35 JD</p>
+              <a class="btn btn-small" href="#booking" onclick="chooseService('inspection')" data-i18n="bookThis">Book this service</a>
+            </article>
+          </div>
+        </div>
+
+        <!-- Repairs -->
+        <div class="category">
+          <div class="category-banner">
+            <img src="images/car-repair.jpg" alt="A car with its hood open next to a wrench"
+                 data-i18n-alt="imgRepairAlt" width="800" height="450">
+            <h3 data-i18n="catRepair">Repairs</h3>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">🛑</span>
+              <h4 data-i18n="s4Name">Brake repair</h4>
+              <p data-i18n="s4Desc">Brake pads and discs inspected and replaced when worn.</p>
+              <p class="price" data-i18n="s4Price">From 40 JD</p>
+              <a class="btn btn-small" href="#booking" onclick="chooseService('brakes')" data-i18n="bookThis">Book this service</a>
+            </article>
+
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">⚙️</span>
+              <h4 data-i18n="s5Name">Engine diagnostics</h4>
+              <p data-i18n="s5Desc">A computer scan to find the cause of warning lights and engine faults.</p>
+              <p class="price" data-i18n="s5Price">15 JD</p>
+              <a class="btn btn-small" href="#booking" onclick="chooseService('diagnostics')" data-i18n="bookThis">Book this service</a>
+            </article>
+
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">❄️</span>
+              <h4 data-i18n="s6Name">A/C repair</h4>
+              <p data-i18n="s6Desc">Leak check, gas refill and cooling system repair.</p>
+              <p class="price" data-i18n="s6Price">From 25 JD</p>
+              <a class="btn btn-small" href="#booking" onclick="chooseService('ac')" data-i18n="bookThis">Book this service</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Booking ========== -->
+    <section id="booking" class="section section-gray">
+      <div class="container">
+        <h2 data-i18n="bookingTitle">Book a service</h2>
+        <p class="section-intro" data-i18n="bookingIntro">Choose who the booking is for, then fill in the form and send your request.</p>
+
+        <!-- Individual / company choice -->
+        <div class="tabs">
+          <button id="tabIndividual" class="tab active" type="button" aria-pressed="true"
+                  aria-controls="individualForm" onclick="showBooking('individual')"
+                  data-i18n="tabIndividual">Individual booking</button>
+          <button id="tabCompany" class="tab" type="button" aria-pressed="false"
+                  aria-controls="companyForm" onclick="showBooking('company')"
+                  data-i18n="tabCompany">Company booking</button>
+        </div>
+
+        <div class="form-box">
+          <p class="required-note" data-i18n="requiredNote">Fields marked * are required.</p>
+
+          <!-- Individual booking form -->
+          <form id="individualForm" class="booking-form" onsubmit="return submitBooking('individual')" novalidate>
+            <div class="field">
+              <label for="i-name"><span data-i18n="labelName">Full name</span> *</label>
+              <input type="text" id="i-name" name="name" required aria-describedby="i-name-err">
+              <span class="error" id="i-name-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="i-phone"><span data-i18n="labelPhone">Phone number</span> *</label>
+              <input type="tel" id="i-phone" name="phone" dir="ltr" required aria-describedby="i-phone-err">
+              <span class="error" id="i-phone-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="i-email"><span data-i18n="labelEmail">Email</span> *</label>
+              <input type="email" id="i-email" name="email" dir="ltr" required aria-describedby="i-email-err">
+              <span class="error" id="i-email-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="i-vehicle"><span data-i18n="labelVehicle">Vehicle make and model</span> *</label>
+              <input type="text" id="i-vehicle" name="vehicle" required aria-describedby="i-vehicle-err">
+              <span class="error" id="i-vehicle-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="i-year"><span data-i18n="labelYear">Year of manufacture</span> *</label>
+              <input type="number" id="i-year" name="year" min="1980" step="1" required aria-describedby="i-year-err">
+              <span class="error" id="i-year-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="i-plate"><span data-i18n="labelPlate">Plate number</span> *</label>
+              <input type="text" id="i-plate" name="plate" required aria-describedby="i-plate-err">
+              <span class="error" id="i-plate-err"></span>
+            </div>
+
+            <div class="field full">
+              <label for="i-service"><span data-i18n="labelService">Service</span> *</label>
+              <select id="i-service" name="service" required aria-describedby="i-service-err">
+                <option value="" data-i18n="chooseService">Choose a service</option>
+                <option value="oil" data-i18n="s1Name">Oil and filter change</option>
+                <option value="tires" data-i18n="s2Name">Tire rotation and balancing</option>
+                <option value="inspection" data-i18n="s3Name">Full vehicle inspection</option>
+                <option value="brakes" data-i18n="s4Name">Brake repair</option>
+                <option value="diagnostics" data-i18n="s5Name">Engine diagnostics</option>
+                <option value="ac" data-i18n="s6Name">A/C repair</option>
+              </select>
+              <span class="error" id="i-service-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="i-date"><span data-i18n="labelDate">Preferred date</span> *</label>
+              <input type="date" id="i-date" name="date" required aria-describedby="i-date-err">
+              <span class="error" id="i-date-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="i-time"><span data-i18n="labelTime">Preferred time</span> *</label>
+              <input type="time" id="i-time" name="time" min="08:00" max="17:00" required aria-describedby="i-time-err">
+              <span class="error" id="i-time-err"></span>
+            </div>
+
+            <div class="field full">
+              <label for="i-notes" data-i18n="labelNotes">Notes (optional)</label>
+              <textarea id="i-notes" name="notes" rows="3"></textarea>
+            </div>
+
+            <div class="full">
+              <button type="submit" class="btn" data-i18n="submitBtn">Send booking request</button>
+            </div>
+          </form>
+
+          <!-- Company booking form -->
+          <form id="companyForm" class="booking-form hidden" onsubmit="return submitBooking('company')" novalidate>
+            <div class="field">
+              <label for="c-company"><span data-i18n="labelCompany">Company name</span> *</label>
+              <input type="text" id="c-company" name="company" required aria-describedby="c-company-err">
+              <span class="error" id="c-company-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-person"><span data-i18n="labelContactPerson">Contact person</span> *</label>
+              <input type="text" id="c-person" name="person" required aria-describedby="c-person-err">
+              <span class="error" id="c-person-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-phone"><span data-i18n="labelPhone">Phone number</span> *</label>
+              <input type="tel" id="c-phone" name="phone" dir="ltr" required aria-describedby="c-phone-err">
+              <span class="error" id="c-phone-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-email"><span data-i18n="labelEmail">Email</span> *</label>
+              <input type="email" id="c-email" name="email" dir="ltr" required aria-describedby="c-email-err">
+              <span class="error" id="c-email-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-count"><span data-i18n="labelCount">Number of vehicles</span> *</label>
+              <input type="number" id="c-count" name="count" min="1" max="500" step="1" required aria-describedby="c-count-err">
+              <span class="error" id="c-count-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-types"><span data-i18n="labelVehicleTypes">Vehicle types (for example: vans, sedans)</span> *</label>
+              <input type="text" id="c-types" name="types" required aria-describedby="c-types-err">
+              <span class="error" id="c-types-err"></span>
+            </div>
+
+            <div class="field full">
+              <label for="c-service"><span data-i18n="labelService">Service</span> *</label>
+              <select id="c-service" name="service" required aria-describedby="c-service-err">
+                <option value="" data-i18n="chooseService">Choose a service</option>
+                <option value="oil" data-i18n="s1Name">Oil and filter change</option>
+                <option value="tires" data-i18n="s2Name">Tire rotation and balancing</option>
+                <option value="inspection" data-i18n="s3Name">Full vehicle inspection</option>
+                <option value="brakes" data-i18n="s4Name">Brake repair</option>
+                <option value="diagnostics" data-i18n="s5Name">Engine diagnostics</option>
+                <option value="ac" data-i18n="s6Name">A/C repair</option>
+              </select>
+              <span class="error" id="c-service-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-date"><span data-i18n="labelDate">Preferred date</span> *</label>
+              <input type="date" id="c-date" name="date" required aria-describedby="c-date-err">
+              <span class="error" id="c-date-err"></span>
+            </div>
+
+            <div class="field">
+              <label for="c-time"><span data-i18n="labelTime">Preferred time</span> *</label>
+              <input type="time" id="c-time" name="time" min="08:00" max="17:00" required aria-describedby="c-time-err">
+              <span class="error" id="c-time-err"></span>
+            </div>
+
+            <div class="field full">
+              <label for="c-notes" data-i18n="labelNotes">Notes (optional)</label>
+              <textarea id="c-notes" name="notes" rows="3"></textarea>
+            </div>
+
+            <div class="full">
+              <button type="submit" class="btn" data-i18n="submitBtn">Send booking request</button>
+            </div>
+          </form>
+
+          <!-- Success or error message after sending -->
+          <div id="bookingMessage" class="message" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <img src="images/workshop.jpg" alt="Inside the AutoCare workshop: a car on a lift and tools on the wall"
+             data-i18n-alt="aboutImgAlt" width="1000" height="600">
+        <div>
+          <h2 data-i18n="aboutTitle">About AutoCare</h2>
+          <p data-i18n="aboutText1">AutoCare is a vehicle service workshop for individual drivers and companies. We offer routine maintenance and repairs, with clear prices shown before you book.</p>
+          <p data-i18n="aboutText2">This website lets you compare services, choose an individual or company booking, and send an appointment request in a few steps.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Contact ========== -->
+    <section id="contact" class="section section-gray">
+      <div class="container">
+        <h2 data-i18n="contactTitle">Contact us</h2>
+        <p class="section-intro" data-i18n="contactIntro">Call us, write to us, or follow us on social media.</p>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <img src="assets/icons/phone.svg" alt="" width="32" height="32">
+            <h3 data-i18n="phoneLabel">Phone</h3>
+            <p><a href="tel:0790000000" dir="ltr">0790000000</a></p>
+          </div>
+
+          <div class="contact-item">
+            <img src="assets/icons/mail.svg" alt="" width="32" height="32">
+            <h3 data-i18n="emailLabel">Email</h3>
+            <p><a href="autocare.jo.jo@gmail.com" dir="ltr">autocare.jo.jo@gmail.com</a></p>
+          </div>
+
+          <div class="contact-item">
+            <span class="card-icon" aria-hidden="true">💬</span>
+            <h3 data-i18n="socialLabel">Social media</h3>
+            <p>
+              <a href="https://www.instagram.com/auto__care.jo/" target="_blank" rel="noopener">Instagram</a>
+            </p>
+          </div>
+
+          <div class="contact-item">
+            <span class="card-icon" aria-hidden="true">🕗</span>
+            <h3 data-i18n="hoursLabel">Working hours</h3>
+            <p data-i18n="hoursValue">saturday to Thursday, 7:00 AM to 5:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== Footer ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">AutoCare</p>
+          <p data-i18n="footerBlurb">Vehicle maintenance and repair for individuals and companies.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#about" data-i18n="navAbout">About Us</a></li>
+          <li><a href="#services" data-i18n="navServices">Services</a></li>
+          <li><a href="#contact" data-i18n="navContact">Contact Us</a></li>
+        </ul>
+        <p dir="ltr">0790000000<br>autocare.jo.jo@gmail.com</p>
+      </div>
+      <p class="copyright" data-i18n="footerRights">&copy; 2026 AutoCare. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- External JavaScript file -->
+  <script src="js/script.js"></script>
+</body>
+</html>
